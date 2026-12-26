@@ -1,0 +1,18 @@
+[Unit]
+Description=TikTok nudge: phone me after 10 minutes of TikTok
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The user must be allowed to run CALL_CMD (for phone-ai-gateway: to use Docker).
+User=CHANGE_ME
+EnvironmentFile=/etc/tiktok-nudge.env
+Environment=DATA_DIR=/var/lib/tiktok-nudge
+StateDirectory=tiktok-nudge
+ExecStart=/usr/bin/python3 -u /opt/tiktok-nudge/tiktok_nudge.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

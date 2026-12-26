@@ -1,0 +1,5 @@
+nudge.env
+sessions.jsonl
+PAUSED
+__pycache__/
+.DS_Store
